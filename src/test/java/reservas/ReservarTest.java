@@ -9,9 +9,9 @@ import java.time.LocalDateTime;
 import org.junit.Test;
 
 /**
- * Pruebas de la HU-01 · Reservar un laboratorio.
- * Cada prueba indica qué criterio de aceptación verifica con un comentario "Verifica: CA-xx".
- * Así el pipeline sabe qué criterio está cubierto por qué prueba.
+- Pruebas de la HU-01 · Reservar un laboratorio.
+- Cada prueba indica qué criterio de aceptación verifica con un comentario "Verifica: CA-xx".
+- Así el pipeline sabe qué criterio está cubierto por qué prueba.
  */
 public class ReservarTest {
 
@@ -65,12 +65,13 @@ public class ReservarTest {
     }
 
     @Test
-    public void terceraReservaDelMismoEstudianteSeRechaza() {
+    public void cuartaReservaDelMismoEstudianteSeRechaza() {
         // Verifica: CA-05
         servicio.reservar("ana", "LAB-1", jueves9am, 1);
         servicio.reservar("ana", "LAB-2", jueves9am, 1);
+        servicio.reservar("ana", "LAB-3", jueves9am, 1);
         IllegalStateException e = assertThrows(IllegalStateException.class,
-                () -> servicio.reservar("ana", "LAB-3", jueves9am, 1));
-        assertEquals("Ya tienes el máximo de 2 reservas", e.getMessage());
+                () -> servicio.reservar("ana", "LAB-4", jueves9am, 1));
+        assertEquals("Ya tienes el máximo de 3 reservas", e.getMessage());
     }
 }
