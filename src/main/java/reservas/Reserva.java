@@ -10,6 +10,7 @@ public class Reserva {
     private final String laboratorio;
     private final LocalDateTime inicio;
     private final LocalDateTime fin;
+    private boolean cancelada;
 
     public Reserva(int id, String estudiante, String laboratorio, LocalDateTime inicio, LocalDateTime fin) {
         this.id = id;
@@ -17,6 +18,7 @@ public class Reserva {
         this.laboratorio = laboratorio;
         this.inicio = inicio;
         this.fin = fin;
+        this.cancelada = false;
     }
 
     public int getId() { return id; }
@@ -24,6 +26,11 @@ public class Reserva {
     public String getLaboratorio() { return laboratorio; }
     public LocalDateTime getInicio() { return inicio; }
     public LocalDateTime getFin() { return fin; }
+    public boolean estaCancelada() { return cancelada; }
+
+    public void marcarCancelada() {
+        this.cancelada = true;
+    }
 
     /** true si esta reserva se cruza en el tiempo con el intervalo [inicio, fin). */
     public boolean seCruzaCon(LocalDateTime otroInicio, LocalDateTime otroFin) {
