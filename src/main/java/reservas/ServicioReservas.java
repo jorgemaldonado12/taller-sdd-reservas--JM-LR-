@@ -51,11 +51,11 @@ public class ServicioReservas {
         return nueva;
     }
 
-    /** Reservas registradas de un estudiante. */
+    /** Reservas activas de un estudiante. */
     public List<Reserva> reservasDe(String estudiante) {
         List<Reserva> resultado = new ArrayList<>();
         for (Reserva r : reservas) {
-            if (r.getEstudiante().equals(estudiante)) {
+            if (r.getEstudiante().equals(estudiante) && !r.estaCancelada()) {
                 resultado.add(r);
             }
         }
@@ -72,15 +72,28 @@ public class ServicioReservas {
         return null;
     }
 
-    /** true si el laboratorio no tiene reservas que se crucen con [inicio, fin). */
+    /** true si el laboratorio no tiene reservas activas que se crucen con [inicio, fin). */
     public boolean estaLibre(String laboratorio, LocalDateTime inicio, LocalDateTime fin) {
         for (Reserva r : reservas) {
-            if (r.getLaboratorio().equals(laboratorio) && r.seCruzaCon(inicio, fin)) {
+            if (!r.estaCancelada() && r.getLaboratorio().equals(laboratorio) && r.seCruzaCon(inicio, fin)) {
                 return false;
             }
         }
         return true;
     }
 
-    // HU-02 · Cancelar una reserva: el método se agrega aquí, siguiendo especificacion/HU-02-cancelar.
+    /** HU-02 · Cancelar una reserva (CA-06 a CA-09). */
+    public void cancelar(int idReserva, String estudiante, LocalDateTime ahora) {
+        Reserva reserva = buscar(idReserva);
+        if (reserva == null) {
+            throw new IllegalArgumentException("La reserva no existe");
+        }
+        if (!reserva.getEstudiante().equals(estudiante)) {
+            throw new IllegalStateException("Solo quien hizo la reserva puede cancelarla");
+        }
+        if (ahora.isAfter(reserva.getInicio().minusHours(1))) {
+            throw new IllegalArgumentException("Solo se puede cancelar con al menos 1 hora de anticipación");
+        }
+        reserva.marcarCancelada();
+    }
 }
