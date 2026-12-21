@@ -5,15 +5,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Reglas de negocio del sistema de reservas de laboratorios.
- * Cada regla corresponde a un criterio de aceptación de la especificación
- * (carpeta especificacion/). Si cambias una regla, cambia primero la especificación.
+- Reglas de negocio del sistema de reservas de laboratorios.
+- Cada regla corresponde a un criterio de aceptación de la especificación
+- (carpeta especificacion/). Si cambias una regla, cambia primero la especificación.
  */
 public class ServicioReservas {
 
     public static final int HORA_APERTURA = 7;
     public static final int HORA_CIERRE = 21;
-    public static final int MAX_RESERVAS_POR_ESTUDIANTE = 2;
+    public static final int MAX_RESERVAS_POR_ESTUDIANTE = 3;
 
     private final List<Reserva> reservas = new ArrayList<>();
     private int siguienteId = 1;
