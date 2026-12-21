@@ -1,11 +1,14 @@
-# Plan técnico · HU-02
+# Plan · HU-02 Cancelar una reserva
 
-## Decisiones
+## Método en ServicioReservas
 
-- Método nuevo en `ServicioReservas`: [COMPLETAR: firma del método, por ejemplo `public void nombre(tipo param, ...)`]
-- Cómo se obtiene la hora actual (ver principio 6 de la constitución): [COMPLETAR]
-- Qué excepción se lanza en cada criterio de rechazo (CA-07, CA-08, CA-09): [COMPLETAR]
+- Firma: `cancelar(int idReserva, String estudiante, LocalDateTime ahora)`
+- La hora actual se recibe como parámetro `ahora` (nunca `LocalDateTime.now()`).
+- Las reglas de negocio viven en `ServicioReservas`.
 
-## Pruebas
+## Excepciones y rechazos por criterio
 
-- Archivo de pruebas: [COMPLETAR: ruta del archivo]
+- **CA-06 · Cancelación a tiempo:** marca la reserva como cancelada si `ahora` está al menos 1 hora antes del inicio (incluyendo exactamente 1 hora antes), libera el laboratorio en ese horario y deja de contar para el límite de reservas del estudiante.
+- **CA-07 · Cancelación tardía:** lanza `IllegalArgumentException` con el mensaje `Solo se puede cancelar con al menos 1 hora de anticipación`.
+- **CA-08 · Reserva de otra persona:** lanza `SecurityException` o `IllegalArgumentException` (según convención de `ServicioReservas`) con el mensaje `Solo quien hizo la reserva puede cancelarla`.
+- **CA-09 · Reserva inexistente:** lanza `NoSuchElementException` o `IllegalArgumentException` (según convención de `ServicioReservas`) con el mensaje `La reserva no existe`.
